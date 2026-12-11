@@ -1567,7 +1567,7 @@ module.exports = class DshDashboardPlugin extends Plugin {
     this.registerEvent(this.app.vault.on("rename", bust));
 
     this.registerView(VIEW_TYPE, (leaf) => new DashboardView(leaf, this));
-    this.addRibbonIcon("layout-dashboard", "打开工作台", () => this.activateView());
+    this.addRibbonIcon("home", "打开工作台", () => this.activateView());
 
     this.addCommand({
       id: "open",
