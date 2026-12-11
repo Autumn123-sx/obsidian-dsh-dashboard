@@ -81,3 +81,9 @@ After editing, run `obsidian reload` (or reload the plugin); anything under `.ob
 ## License
 
 MIT
+
+## Credits
+
+The card-grid layout is inspired by [Home Pages](https://peyote.info/plugins/home-pages/) by *and* (GPL-3.0).
+No code is shared — the two plugins have zero overlapping source windows and zero shared CSS selectors, and every
+class name here uses the `.dsh-` prefix. Only the idea of a 12-column card dashboard was borrowed.
