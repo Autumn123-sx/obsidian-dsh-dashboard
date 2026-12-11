@@ -8,29 +8,26 @@ const VIEW_TYPE = "dsh-dashboard-view";
 /* ——— 默认配置 ——— */
 
 const DEFAULT_QUICK_LINKS = [
-  "inbox | 收件箱 | 00 收件箱",
-  "graduation-cap | 课程 | 10 课程",
-  "folder-kanban | 项目 | 20 项目",
-  "calendar-days | 日记 | 30 日记",
-  "paperclip | 附件 | 40 附件",
-  "layout-template | 模板 | 90 模板",
-  "list-checks | 任务 | 任务.md",
-  "gamepad-2 | Steam++ | command:steam-launch:open",
+  "inbox | 收件箱 | Inbox",
+  "folder-kanban | 项目 | Projects",
+  "calendar-days | 日记 | Journal",
+  "paperclip | 附件 | Attachments",
+  "layout-template | 模板 | Templates",
+  "list-checks | 任务 | Tasks.md",
+  "search | 搜索 | command:global-search:open",
+  "settings | 设置 | command:app:open-settings",
 ].join("\n");
 
 const DEFAULT_SITES = [
-  "课程 | 中国大学 MOOC | https://www.icourse163.org",
-  "课程 | 学堂在线 | https://www.xuetangx.com",
-  "课程 | OI Wiki | https://oi-wiki.org",
-  "文档 · 参考 | MDN | https://developer.mozilla.org/zh-CN/",
-  "文档 · 参考 | 菜鸟教程 | https://www.runoob.com",
-  "文档 · 参考 | 维基百科 | https://zh.wikipedia.org",
-  "工具 · 社区 | GitHub | https://github.com",
-  "工具 · 社区 | Bilibili | https://www.bilibili.com",
-  "工具 · 社区 | DeepSeek | https://chat.deepseek.com",
-  "游戏 | Minecraft Wiki | https://zh.minecraft.wiki",
-  "游戏 | MC百科 | https://www.mcmod.cn",
-  "游戏 | 神奇宝贝百科 | https://wiki.52poke.com",
+  "参考 | MDN | https://developer.mozilla.org/zh-CN/",
+  "参考 | 维基百科 | https://zh.wikipedia.org",
+  "参考 | Obsidian 帮助 | https://help.obsidian.md",
+  "工具 | GitHub | https://github.com",
+  "工具 | Obsidian 论坛 | https://forum.obsidian.md",
+  "工具 | Markdown 指南 | https://www.markdownguide.org",
+  "学习 | 中国大学 MOOC | https://www.icourse163.org",
+  "学习 | 学堂在线 | https://www.xuetangx.com",
+  "学习 | OI Wiki | https://oi-wiki.org",
 ].join("\n");
 
 
@@ -56,7 +53,7 @@ function pyInitials(text) {
 const DEFAULT_CARDS = ["hero", "quick", "recent", "sites", "stats", "tasks"].join("\n");
 
 /* 最近修改默认排除：目录写目录名，文件名写文件名 */
-const DEFAULT_EXCLUDES = ["40 附件", "90 模板", "交接.md", "首页"].join("\n");
+const DEFAULT_EXCLUDES = ["Attachments", "Templates"].join("\n");
 
 /* 统计/任务扫描结果缓存 30 秒；库一改动就作废 */
 const CACHE_MS = 30000;
@@ -68,7 +65,7 @@ const DEFAULT_SETTINGS = {
   sitesText: DEFAULT_SITES,
   cardsText: DEFAULT_CARDS,
   recentExcludes: DEFAULT_EXCLUDES,
-  taskInbox: "任务.md",
+  taskInbox: "Inbox.md",
 };
 
 /* ——— 解析配置 ——— */
@@ -121,7 +118,7 @@ function parseSites(text) {
   return [...groups.entries()].map(([group, items]) => ({ group, items }));
 }
 
-/* 最近修改的排除项：写目录名（如 40 附件）就整目录排除，写文件名（如 交接.md）就排除那篇 */
+/* 最近修改的排除项：写目录名（如 Attachments）就整目录排除，写文件名（如 README.md）就排除那篇 */
 function parseExcludes(text) {
   const out = [];
   for (const raw of String(text || "").split(/\r?\n/)) {
@@ -789,7 +786,7 @@ class DashboardView extends ItemView {
     const input = row.createEl("input", {
       cls: "dsh-add-input",
       type: "text",
-      placeholder: `加一条待办，回车保存到 ${this.plugin.settings.taskInbox || "任务.md"}，Esc 取消`,
+      placeholder: `加一条待办，回车保存到 ${this.plugin.settings.taskInbox || "Inbox.md"}，Esc 取消`,
     });
 
     const linkBtn = row.createDiv({ cls: "dsh-add-link" });
@@ -1022,7 +1019,7 @@ class DashboardView extends ItemView {
 
   /* 把一条待办追加到配置的收件文件末尾；挂了链接就写成 `- [ ] [[笔记]] 文本` */
   async addTask(text) {
-    const path = String(this.plugin.settings.taskInbox || "任务.md").trim() || "任务.md";
+    const path = String(this.plugin.settings.taskInbox || "Inbox.md").trim() || "Inbox.md";
     const link = (this._addLink || "").trim();
     /* 文字里已经手打了 [[笔记]] 开头，就不再重复加前缀 */
     const line = /^\[\[[^\]]+\]\]/.test(text) ? text : link ? `[[${link}]] ${text}` : text;
@@ -1340,8 +1337,8 @@ class DashboardSettingTab extends PluginSettingTab {
       .setName("新待办写到哪")
       .setDesc("看板上点 ＋ 新增的待办会以 `- [ ] …` 追加到这个文件末尾；文件不存在会自动新建。")
       .addText((tx) =>
-        tx.setPlaceholder("任务.md").setValue(this.plugin.settings.taskInbox || "").onChange(async (v) => {
-          this.plugin.settings.taskInbox = v.trim() || "任务.md";
+        tx.setPlaceholder("Inbox.md").setValue(this.plugin.settings.taskInbox || "").onChange(async (v) => {
+          this.plugin.settings.taskInbox = v.trim() || "Inbox.md";
           await this.plugin.saveSettings();
         })
       );
@@ -1376,7 +1373,7 @@ class DashboardSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("最近修改排除")
-      .setDesc("每行一个：写目录名就排除整个目录（40 附件），写文件名就排除那一篇（交接.md）。")
+      .setDesc("每行一个：写目录名就排除整个目录（Attachments），写文件名就排除那一篇（README.md）。")
       .addTextArea((ta) => {
         ta.inputEl.rows = 4;
         ta.inputEl.addClass("dsh-settings-textarea");

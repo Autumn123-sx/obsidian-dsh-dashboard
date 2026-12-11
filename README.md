@@ -3,7 +3,7 @@
 一个给自己用的 Obsidian 首页工作台：打开就能看到今天、入口、最近改动、常用网站、任务看板和库统计。
 *A personal Obsidian dashboard view: greeting, quick links, recent notes, sites, task board and vault stats.*
 
-> **这个插件的默认值是为作者的私人库定制的**（`00 收件箱`、`10 课程`、`任务.md`、`交接.md` 等）。装到别的库里，这些默认值需要先在设置里改掉，否则磁贴和「新增待办」会指向不存在的路径。
+> **默认值是一套通用目录名**（`Inbox` / `Projects` / `Journal` / `Attachments` / `Templates` / `Tasks.md`）。装上后先到设置里把快捷入口、常用网站和「新待办写到哪」改成你自己库里的路径——默认值指向不存在的笔记时，点击不会有反应。
 
 ## 截图
 
@@ -49,6 +49,17 @@
 
 设置项保存在插件目录的 `data.json`（已 gitignore，不进仓库）。
 
+### 默认值
+
+| 项 | 默认 |
+|---|---|
+| 快捷入口 | 收件箱 `Inbox` / 项目 `Projects` / 日记 `Journal` / 附件 `Attachments` / 模板 `Templates` / 任务 `Tasks.md` / 搜索（命令）/ 设置（命令） |
+| 常用网站 | 参考：MDN、维基百科、Obsidian 帮助 · 工具：GitHub、Obsidian 论坛、Markdown 指南 · 学习：中国大学 MOOC、学堂在线、OI Wiki |
+| 最近修改排除 | `Attachments`、`Templates` |
+| 新待办写到哪 | `Inbox.md` |
+
+只有「打开 Obsidian 时显示」默认关闭，其余默认值都可以在设置页里改。
+
 ## 命令
 
 - `DSH Dashboard: 打开工作台`
@@ -58,7 +69,7 @@
 
 ## 已知限制
 
-- 默认值是私人库的目录结构，换库需改设置；
+- 默认目录名是通用示例（`Inbox` / `Projects` / …），和你库里的结构不一致时要在设置里改；
 - `>命令` 搜索用到 `app.commands`（Obsidian 未在公开 API 里文档化），取不到时这一段搜索会返回空，不影响其它功能；
 - 任务扫描是**全量**的（每次重算）：实测 1000 篇 / 1.8 MB 约 1 ms，没有做增量索引；
 - 界面文案目前只有中文。
