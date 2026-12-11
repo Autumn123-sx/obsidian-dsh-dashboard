@@ -1,6 +1,6 @@
 # DSH Dashboard
 
-A dashboard home view for Obsidian — open it and see today at a glance: greeting, daily progress, quick links, recently modified notes, bookmarks, a task board and vault stats. Fully local: no network calls, no build step.
+A local-only dashboard home view for Obsidian — open it and see today at a glance: greeting, daily progress, quick links, recently modified notes, bookmarks, a task board and vault stats. No network calls, no build step.
 
 > **The defaults use generic folder names** (`Inbox` / `Projects` / `Journal` / `Attachments` / `Templates` / `Tasks.md`). After installing, point the quick links, sites and “new task file” at paths that actually exist in your vault — a default pointing at a missing note simply does nothing when clicked.
 
