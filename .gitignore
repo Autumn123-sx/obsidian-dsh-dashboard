@@ -1,0 +1,11 @@
+# 本地设置，含个人库的目录名与站点列表，不进仓库
+data.json
+
+# Obsidian 工作区
+.obsidian/
+
+# 打包产物
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
