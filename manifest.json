@@ -3,7 +3,7 @@
   "name": "DSH Dashboard",
   "version": "0.1.1",
   "minAppVersion": "1.7.2",
-  "description": "A custom dashboard view: greeting, quick links, recent notes, sites, tasks and vault stats.",
+  "description": "A local-only dashboard home view: greeting, daily progress, quick links, recent notes, sites, task board and vault stats.",
   "author": "A_Qiu",
   "authorUrl": "https://github.com/Autumn123-sx",
   "isDesktopOnly": false

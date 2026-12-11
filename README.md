@@ -1,7 +1,7 @@
 # DSH Dashboard
 
-一个给自己用的 Obsidian 首页工作台：打开就能看到今天、入口、最近改动、常用网站、任务看板和库统计。
-*A personal Obsidian dashboard view: greeting, quick links, recent notes, sites, task board and vault stats.*
+一个把 Obsidian 首页做成工作台的插件：打开就能看到今天、入口、最近改动、常用网站、任务看板和库统计。纯本地、不联网、无构建步骤。
+*A dashboard home view for Obsidian: greeting, daily progress, quick links, recent notes, sites, task board and vault stats.*
 
 > **默认值是一套通用目录名**（`Inbox` / `Projects` / `Journal` / `Attachments` / `Templates` / `Tasks.md`）。装上后先到设置里把快捷入口、常用网站和「新待办写到哪」改成你自己库里的路径——默认值指向不存在的笔记时，点击不会有反应。
 
